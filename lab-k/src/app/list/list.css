@@ -1,0 +1,7 @@
+.delete{
+  display: inline-block;
+  border: 1px solid darkred;
+  color: darkred;
+  padding: 5px;
+  margin: 5px;
+}

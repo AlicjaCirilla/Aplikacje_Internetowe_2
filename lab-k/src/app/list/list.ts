@@ -23,4 +23,11 @@ export class List implements OnInit{
     this.people= this.personLsService.getAll();
     console.log('Fetched people:', this.people);
   }
+
+  delete(index: number){
+    if(confirm("Are you sure?")){
+      this.personLsService.deletePerson(index);
+      this.people = this.personLsService.getAll();
+    }
+  }
 }
