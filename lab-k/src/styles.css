@@ -1,0 +1,26 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  background: url("https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=55583");
+}
+
+footer{
+  padding: 5px;
+  background-color: mediumseagreen;
+  color: white;
+}
+
+header{
+  padding: 5px;
+  background-color: darkslateblue;
+  color: white;
+}
+
+.app-container{
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.router-outlet {
+  flex: 1;
+}

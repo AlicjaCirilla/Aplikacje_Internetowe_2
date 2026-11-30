@@ -1,0 +1,9 @@
+<ul>
+  @for (person of people; track i; let i=$index){
+    <li>
+      <a [routerLink]="['/details', i]">
+        {{person.firstName}}{{person.lastName}} ({{i}})
+      </a>
+    </li>
+  }
+</ul>
