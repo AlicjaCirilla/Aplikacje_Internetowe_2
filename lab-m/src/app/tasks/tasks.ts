@@ -3,12 +3,16 @@ import { Task } from "../task";
 import {TasksService} from '../tasks';
 import {FormsModule} from '@angular/forms';
 import {forkJoin, Observable} from 'rxjs';
-import {RouterLink} from '@angular/router';
-
+import {MatButtonModule} from '@angular/material/button';
+import {MatCheckboxModule} from '@angular/material/checkbox';
+import {MatFormField, MatHint, MatInput, MatLabel, MatSuffix} from '@angular/material/input';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatCard, MatCardActions, MatCardHeader, MatCardSubtitle, MatCardTitle} from '@angular/material/card';
+import {DatePipe} from '@angular/common';
 @Component({
   selector: 'app-tasks',
   imports: [
-    FormsModule, RouterLink
+    FormsModule, MatButtonModule, MatCheckboxModule, MatFormField, MatInput, MatHint, MatLabel, MatDatepickerModule, MatSuffix, MatCard, MatCardTitle, MatCardHeader, MatCardSubtitle, MatCardActions, DatePipe
   ],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css',
@@ -65,6 +69,7 @@ export class Tasks {
   }
 
   archiveCompleted(){
+    this.isProcessing=true
     const observables: Observable<any>[]=[];
     for (const task of this.tasks){
       if(!task.completed){
@@ -76,5 +81,6 @@ export class Tasks {
     forkJoin(observables).subscribe(() =>{
       this.ngOnInit()
     })
+    this.isProcessing=false
   }
 }
