@@ -2,11 +2,13 @@ import { Component } from '@angular/core';
 import { Task } from "../task";
 import {TasksService} from '../tasks';
 import {FormsModule} from '@angular/forms';
+import {forkJoin, Observable} from 'rxjs';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-tasks',
   imports: [
-    FormsModule
+    FormsModule, RouterLink
   ],
   templateUrl: './tasks.html',
   styleUrl: './tasks.css',
@@ -43,11 +45,36 @@ export class Tasks {
     this.isProcessing=false
   }
   handleChange(task: Task){
+    this.isProcessing = true;
+
     this.tasksService.put(task).subscribe({
-      error:err =>{
+      next: (updatedTask: Task) => {
+        if (updatedTask && updatedTask.id !== undefined) {
+          this.tasks = this.tasks.map((t) =>
+            t.id === updatedTask.id ? updatedTask : t
+          );
+        }
+        this.isProcessing = false;
+      },
+      error: (err) => {
         alert(err);
         this.ngOnInit();
+        this.isProcessing = false;
+      },
+    });
+  }
+
+  archiveCompleted(){
+    const observables: Observable<any>[]=[];
+    for (const task of this.tasks){
+      if(!task.completed){
+        continue;
       }
+      task.archived=true;
+      observables.push(this.tasksService.put(task));
+    }
+    forkJoin(observables).subscribe(() =>{
+      this.ngOnInit()
     })
   }
 }

@@ -39,7 +39,7 @@ Content-Type: application/json
 
 ### PUT update task
 
-PUT {{baseUrl}}/L5jgJOi3s1E
+PUT {{baseUrl}}/1
 Content-Type: application/json
 
 {

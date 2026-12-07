@@ -17,16 +17,20 @@
 
   <div class="tasks">
     @for (task of tasks; track task.id){
-      <div class="task">
+      <div class="task" [class.completed]="task.completed" [class.archived]="task.archived">
         <div class="title">{{task.title}}</div>
         <div class="deadline">
           @if (task.deadline){
             <span>{{task.deadline}}</span>
           }
         </div>
-        <input type="checkbox">
+        <input type="checkbox" [(ngModel)]="task.completed"
+               (change)="handleChange(task)"/>
       </div>
     }
 
   </div>
+  <button type="button" class="btn btn-primary" (click)="archiveCompleted()" [disabled]="isProcessing">
+    {{isProcessing ? 'Processing...': "Archive"}}
+  </button>
 </div>

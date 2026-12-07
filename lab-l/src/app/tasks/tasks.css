@@ -1,4 +1,4 @@
-.container .task{
+.container .task, .new-task{
   border: 1px solid black;
   padding: 10px;
   margin: 5px;
@@ -7,11 +7,15 @@
   justify-content: space-around;
 }
 
-.new-task{
-  border: 1px solid black;
-  padding: 10px;
-  margin: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
+.task.completed {
+  opacity: 0.65;
+}
+
+.task.completed .title,
+.task.completed .deadline {
+  text-decoration: line-through;
+}
+
+.task.archived{
+  color: darkred;
 }

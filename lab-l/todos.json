@@ -1,21 +1,21 @@
 {
   "todos": [
     {
-      "title": "First Task",
+      "title": "Task to Archive",
       "deadline": "2030-01-01",
       "completed": true,
       "archived": true,
       "id": "1"
     },
     {
-      "id": "2",
-      "title": "Hello Again World",
-      "deadline": "2000-01-01",
-      "completed": false,
-      "archived": false
+      "title": "Task to Archive",
+      "deadline": "2030-01-01",
+      "completed": true,
+      "archived": true,
+      "id": "2"
     },
     {
-      "title": "First Task",
+      "title": "Task to Archive",
       "deadline": "2030-01-01",
       "completed": true,
       "archived": true,
@@ -25,8 +25,8 @@
       "id": "m4aJ6jlbSQ4",
       "title": "First Task",
       "deadline": "2030-01-01",
-      "completed": false,
-      "archived": false
+      "completed": true,
+      "archived": true
     },
     {
       "title": "AAAAAAA",
@@ -34,6 +34,13 @@
       "completed": false,
       "archived": false,
       "id": "BYfeZtl2mMA"
+    },
+    {
+      "title": "First Task",
+      "deadline": "2030-01-01",
+      "completed": false,
+      "archived": false,
+      "id": "tEqLitoRJVU"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
